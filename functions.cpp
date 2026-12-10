@@ -1,11 +1,13 @@
 #include <iostream>
 #include "classes.h"
 #include <string>
-#include <vector>//Vector datatype with dynamic size
-#include <iomanip>//For formatting output
-#include <fstream>//For file input/output
 using namespace std;
-void MyClass::display() {
-    cout << "Name: " << name << endl;
-    cout << "ID: " << id << endl;
+void User::displayDetails() {
+    cout << "ID: " << id << ", Name: " << name << ", Age: " << age << endl;
 }
+void Admin::displayMenu() {
+    cout << "Admin Menu" << endl;
+    cout << "1. Add Car" << endl;
+    cout << "2. Remove Car" << endl;
+    cout << "3. View All Cars" << endl;
+};
