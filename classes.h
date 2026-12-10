@@ -6,61 +6,62 @@
 using namespace std;
 // Class definitions and declarations go here
 class User{
-protected:
-    int userId;
-    string name;
-    string password;
-public:
-    User(int id ,string name,string password);
-    bool login(int id,string name,string password) const;
-     virtual void displayMeinu()=0;
-     virtual ~User();
-     int getid() const;
-     int getname()const;
-};
-class Admin:public User{
+    protected:
+        int id;
+        string name;
+        int age;
     public:
-    void addCar(Car c);
-    void removeCar(string id);
-    void viewAllCars();
-    void displayMeinu();
+        User(int id, string name, int age);
+        virtual void displayMenu() = 0; // Pure virtual function
+        void displayDetails();
 };
-class Customer:public User{
-public:
-    void viewAvailableCars();
-    void rentCar(string id);
-    void returnCar(string id);
-    void displayMenu();
+class Admin : public User {
+    public:
+        Admin(int id, string name, int age);
+        void displayMenu() override;
+        void addCar(Car car);
+        void removeCar(int carId);
+        void viewAllCars();
 };
-class Car{
-private:
-    string carId;
-    string brand;
-    double rentPerDay;
-    bool isAvailable;
-public:
-    bool getStatus();
-    void setStatus();
-    void displayDetails();
+class Customer : public User {
+    public:
+        Customer(int id, string name, int age);
+        void displayMenu() override;
+        void viewAvailableCars();
+        void rentCar(int carId);
+        void returnCar(int carId);
+};
+class Car {
+    private:
+        int id;
+        string model;
+        string brand;
+        double rentalperDay;
+        bool isAvailable;
+    public:
+        Car(int id, string model, string brand);
+        void displayDetails();
+        void setAvailability(bool availability);
+        void getAvailability();
 };
 class Booking{
-private:
-    int bookingId;
-    int customerId;
-    string carId;
-    int totalDays;
-    double totalBill;
-public:
-    void calculateBill();
-    void generateInvoice();
+    private:
+        int bookingId;
+        int customerId;
+        int carId;
+        int rentalDays;
+        double totalCost;
+    public:
+        Booking(int bookingId, int customerId, int carId, int rentalDays, double totalCost);
+        void calculateTotalCost(double rentalperDay);
+        void generateInvoice();
 };
 class CarRentalSystem{
-private:
     vector<Car> cars;
     vector<Booking> bookings;
-public:
- void loadData() ;
- void saveData() ;
- void processRental() ;
+    public:
+    void loadData();
+    void saveData();
+    void processBooking(int customerId, int carId, int rentalDays);
 };
 #endif // CLASSES_H
