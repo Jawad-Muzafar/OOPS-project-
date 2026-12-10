@@ -3,9 +3,25 @@
 #include <string>
 using namespace std;
 int main() {
-    MyClass obj;
-    obj.id = 1; // Assign an integer value to the id member
-    obj.name = "John Doe"; // Assign a string value to the name member
-    obj.display(); // Call the display function to print the name
+    int choice;
+    try {
+        cout << "Enter the mode"
+             << "1. Admin mode"
+             << "2. Customer mode" << endl;
+        cin >> choice;
+
+        if (choice == 1) {
+            Admin admin;
+            admin.displayMenu();
+        } else if (choice == 2) {
+            Customer customer;
+            customer.displayMenu();
+        } else {
+            throw choice;
+        }
+    } catch (int choice) {
+        cout << "Invalid choice" << endl;
+    }
+
     return 0;
 }
